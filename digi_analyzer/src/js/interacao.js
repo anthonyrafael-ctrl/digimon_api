@@ -1,35 +1,43 @@
 const cards = document.getElementById("cards");
 
-fetch("https://digi-api.com/api/v1/digimon?page=0&pageSize=9")
-    .then(resposta => resposta.json())
-    .then(dados => {
+let paginaAtual = 0;
+const quantidadePorPagina = 9;
+function carregarDigimons() {
+    cards.innerHTML = "";
+    fetch(`https://digi-api.com/api/v1/digimon?page=${paginaAtual}&pageSize=${quantidadePorPagina}`)
+        .then(resposta => resposta.json())
+        .then(dados => {
 
-        dados.content.forEach(digimon => {
+            dados.content.forEach(digimon => {
 
-            const card = document.createElement("div");
+                const card = document.createElement("div");
 
-            card.classList.add("card");
+                card.classList.add("card");
 
-            card.innerHTML = `
-                <img src="${digimon.image}" alt="${digimon.name}">
-                <h2>${digimon.name}</h2>
-                <p>ID: ${digimon.id}</p>
-            `;
+                card.innerHTML = `
+                    <img src="${digimon.image}" alt="${digimon.name}">
+                    <h2>${digimon.name}</h2>
+                    <p>ID: ${digimon.id}</p>
+                `;
 
-            cards.appendChild(card);
-        });
+                cards.appendChild(card);
+            });
 
-    })
-    .catch(erro => {
-        console.log("Erro:", erro);
-    });
+        })
+        .catch(erro => {
+            console.log("Erro:", erro);
+        });}
 
-document.getElementById('next-btn').addEventListener('click', function() {
-    console.log('Botão Próximo clicado');
+document.getElementById("next-btn").addEventListener("click", function() {
+    paginaAtual++;
+    carregarDigimons();
 });
 
-document.getElementById('prev-btn').addEventListener('click', function() {
-    console.log('Botão Voltar clicado');
+document.getElementById("prev-btn").addEventListener("click", function() {
+    if (paginaAtual > 0) {
+        paginaAtual--;
+        carregarDigimons();
+    }
 });
 
 const formulario = document.getElementById("form-pesquisa");
@@ -123,3 +131,36 @@ function mostrarDigimon(digimon) {
 
     resultado.appendChild(cartao);
 }
+carregarDigimons();
+// DIGIMON DO DIA
+document.getElementById("surpresa-btn").addEventListener("click", async function() {
+
+    const resultado = document.getElementById("resultado-pesquisa");
+
+    resultado.innerHTML = "<p>Escolhendo seu Digimon...</p>";
+
+    try {
+
+        const resposta = await fetch(
+            "https://digi-api.com/api/v1/digimon?page=0&pageSize=1488"
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar a API.");
+        }
+
+        const dados = await resposta.json();
+
+        const indice = Math.floor(Math.random() * dados.content.length);
+
+        const digimon = dados.content[indice];
+
+        mostrarDigimon(digimon);
+
+    } catch (erro) {
+
+        resultado.innerHTML = "<p>Não foi possível escolher um Digimon.</p>";
+
+        console.log(erro);
+    }
+});
