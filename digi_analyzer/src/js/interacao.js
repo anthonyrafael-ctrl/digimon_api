@@ -2,13 +2,30 @@ const cards = document.getElementById("cards");
 
 let paginaAtual = 0;
 const quantidadePorPagina = 9;
+
+const ordenacao = document.getElementById("ordenacao-digimon");
+
 function carregarDigimons() {
     cards.innerHTML = "";
     fetch(`https://digi-api.com/api/v1/digimon?page=${paginaAtual}&pageSize=${quantidadePorPagina}`)
         .then(resposta => resposta.json())
         .then(dados => {
 
-            dados.content.forEach(digimon => {
+            let digimons = [...dados.content];
+
+            // Ordenar por nome de A até Z
+            if (ordenacao.value === "nome") {
+                digimons.sort((a, b) =>
+                    a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" })
+                );
+            }
+
+            // Ordenar por ID do menor para o maior
+            else if (ordenacao.value === "id") {
+                digimons.sort((a, b) => Number(a.id) - Number(b.id));
+            }
+
+            digimons.forEach(digimon => {
 
                 const card = document.createElement("div");
 
@@ -132,6 +149,10 @@ function mostrarDigimon(digimon) {
     resultado.appendChild(cartao);
 }
 carregarDigimons();
+
+ordenacao.addEventListener("change", function() {
+    carregarDigimons();
+});
 // DIGIMON DO DIA
 document.getElementById("surpresa-btn").addEventListener("click", async function() {
 
