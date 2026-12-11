@@ -5,44 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Allyciana DigiAnalyzer</title>
-    <link rel="stylesheet" href="/digi_analyzer/src/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <header class="cabeca">
         <nav class="navegacao">
-            <img src="/digi_analyzer/src/asserts/logo.png" alt="Imagem da logo" id="logo">
+            <img src="asserts/logo.png" alt="Imagem da logo" id="logo">
             <h1 id="title">Allyciana DigiAnalyzer</h1>
             <ul id="lista_nav">
-                <li><a href="#">inicio</a></li>
-                <li><a href="#">serviços</a></li>
-                <li><a href="#">sobre</a></li>
+                <li><a href="index.html">inicio</a></li>
+                <li><a href="#busca">serviços</a></li>
+                <li><a href="#rodape">sobre</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="meio">
-        <div class="controle-ordenacao">
-            <label for="ordenacao-digimon">Ordenar por:</label>
 
-            <select id="ordenacao-digimon">
-                <option value="nome">Nome (A–Z)</option>
-                <option value="id">ID (menor para maior)</option>
-            </select>
-        </div>
-
-        <div class="opcoes">
+        <div class="opcoes" id="busca">
 
             <div id="dois">
                 <h2>Digimon do DIA!!</h2>
 
-                <button class="botao" id="surpresa-btn">
+                <button class="botao" id="dia-btn">
                     VER
                 </button>
             </div>
 
 
-        <div class="tres">
+            <div class="tres">
 
                 <form id="form-pesquisa">
                     <label for="busca-digimon">Pesquisar Nome/Número</label>
@@ -59,10 +51,74 @@
 
             </div>
 
+
+            <div id="quatro">
+                <h2>Me surpreenda!</h2>
+
+                <button class="botao" id="surpresa-btn">
+                    SORTEAR
+                </button>
+            </div>
+
         </div>
 
         <div id="resultado-pesquisa"></div>
 
+
+        <div class="controle-ordenacao">
+            <div>
+                <label for="ordenacao-digimon">Ordenar por:</label>
+
+                <select id="ordenacao-digimon">
+                    <option value="nome">Nome (A–Z)</option>
+                    <option value="id">ID (menor para maior)</option>
+                    <option value="nivel">Nível</option>
+                    <option value="release">Release</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtro-nivel">Nível:</label>
+
+                <select id="filtro-nivel">
+                    <option value="">Todos</option>
+                    <option value="Baby I">Baby I</option>
+                    <option value="Baby II">Baby II</option>
+                    <option value="Child">Child (Rookie)</option>
+                    <option value="Adult">Adult (Champion)</option>
+                    <option value="Perfect">Perfect (Ultimate)</option>
+                    <option value="Ultimate">Ultimate (Mega)</option>
+                    <option value="Armor">Armor</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtro-atributo">Atributo:</label>
+
+                <select id="filtro-atributo">
+                    <option value="">Todos</option>
+                    <option value="Vaccine">Vaccine</option>
+                    <option value="Virus">Virus</option>
+                    <option value="Data">Data</option>
+                    <option value="Free">Free</option>
+                    <option value="Variable">Variable</option>
+                    <option value="Unknown">Unknown</option>
+                    <option value="No Data">No Data</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtro-tipo">Tipo:</label>
+
+                <select id="filtro-tipo">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="carregando">Carregando Digimons...</p>
 
         <div id="cards"></div>
 
@@ -71,6 +127,8 @@
             Anterior
         </button>
 
+        <span id="texto-pagina">Página 1</span>
+
         <button class="botao" id='next-btn'>
             Próximo
         </button>
@@ -78,16 +136,18 @@
 
 </main>
 
-    <footer class="final">
+    <footer class="final" id="rodape">
         <section>
             <h3>CREDITOS</h3>
-            <p>Desenvolvido por Ytalo Kauã, Rafael Araújo e Anthony Rafael</p>
+            <p>Desenvolvido por Anthony Rafael, Rafael Araújo, Ytalo Kauã e Wesley Albert</p>
             <p>IFRN - Informática para Internet</p>
+            <p>Dados obtidos da <a href="https://digi-api.com/" target="_blank">Digi API</a></p>
         </section>
     </footer>
 
-    <script src="/digi_analyzer/src/js/interacao.js"></script>
-  
+    <script src="js/api.js"></script>
+    <script src="js/interacao.js"></script>
+
 </body>
 
 

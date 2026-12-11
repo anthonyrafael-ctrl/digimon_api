@@ -7,53 +7,82 @@
 
     <title>Detalhes do Digimon</title>
 
-    <link rel="stylesheet" href="/digi_analyzer/src/css/detalhes.css">
+    <link rel="stylesheet" href="css/detalhes.css">
 </head>
 
 <body>
 
     <header class="cabeca">
         <nav class="navegacao">
-            <img src="/digi_analyzer/src/asserts/logo.png" alt="Imagem da logo" id="logo">
+            <img src="asserts/logo.png" alt="Imagem da logo" id="logo">
             <h1 id="title">Allyciana DigiAnalyzer</h1>
             <ul id="lista_nav">
-                <li><a href="#">inicio</a></li>
-                <li><a href="#">serviços</a></li>
-                <li><a href="#">sobre</a></li>
+                <li><a href="index.html">inicio</a></li>
+                <li><a href="index.html#busca">serviços</a></li>
+                <li><a href="#rodape">sobre</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="detalhes">
+    <main class="detalhes" id="detalhes">
 
-        <h2>Agumon</h2>
+        <p id="carregando">Carregando Digimon...</p>
+        <p id="mensagem"></p>
 
-        <img
-            src="https://placehold.co/300x300?text=Foto+do+Digimon" alt="Foto do Digimon" width="250">
+        <h2><span id="detalhe-id">#0</span> <span id="detalhe-nome">Digimon</span></h2>
 
-        <h3>Tipo</h3>
-        <p>Lorem ipsum dolor sit amet.</p>
+        <div class="conteudo">
 
-        <h3>Descrição</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="foto">
+                <img src="asserts/images/images.jpg" alt="Foto do Digimon" id="detalhe-imagem">
+            </div>
 
-        <h3>Áreas</h3>
-        <p>Lorem ipsum dolor sit amet.</p>
+            <div class="informacoes">
 
-        <h3>Nível</h3>
-        <p>Rookie</p>
+                <h3>Descrição</h3>
+                <p id="detalhe-descricao"></p>
 
-        <h3>Habilidade</h3>
-        <p>Pepper Breath</p>
+                <h3>Tipo</h3>
+                <p id="detalhe-tipo"></p>
 
-        <h3>Descrição da habilidade</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <h3>Áreas</h3>
+                <p id="detalhe-areas"></p>
 
-        <br>
+                <h3>Nível</h3>
+                <p id="detalhe-nivel"></p>
 
-        <a href="index.html" class="botao">Voltar</a>
+                <h3>Atributo</h3>
+                <p id="detalhe-atributo"></p>
+
+                <h3>Release</h3>
+                <p id="detalhe-release"></p>
+
+            </div>
+
+        </div>
+
+        <h3 class="titulo-habilidades">Habilidades</h3>
+        <ul id="lista-habilidades"></ul>
+
+        <div class="navegacao-digimon">
+            <button class="botao" id="anterior-btn">Anterior</button>
+            <a href="index.html" class="botao">Voltar</a>
+            <button class="botao" id="proximo-btn">Próximo</button>
+        </div>
 
     </main>
+
+    <footer class="final" id="rodape">
+        <section>
+            <h3>CREDITOS</h3>
+            <p>Desenvolvido por Anthony Rafael, Rafael Araújo, Ytalo Kauã e Wesley Albert</p>
+            <p>IFRN - Informática para Internet</p>
+            <p>Dados obtidos da <a href="https://digi-api.com/" target="_blank">Digi API</a></p>
+        </section>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/detalhes.js"></script>
 
 </body>
 
